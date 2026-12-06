@@ -8,7 +8,7 @@ Tamamen yerel çalışır: verileriniz hiçbir sunucuya gitmez, hesap
 oluşturmanız gerekmez, abonelik yoktur. Tek ağ bağlantısı pazaryerlerinin
 kendi genel sayfalarınadır.
 
-- **239 regresyon testi** ile doğrulanmış, tek dosya Windows uygulaması
+- **238 regresyon testi** ile doğrulanmış, tek dosya Windows uygulaması
 - **Gerçek fiyat geçmişi** tutar — "yükseltip indirim gibi göster" oyununu yakalar
 - **Telegram bildirimi** ile istediğiniz ürün fiyata düşünce anında haber
 - **Tarayıcı otomasyonu yerel makinede** çalışır, bulut tarayıcı kullanmaz
