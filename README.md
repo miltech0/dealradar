@@ -829,3 +829,36 @@ kategori/mağaza kilitlenme koruması, atlanan kategorilerin log'a yazılması,
 v0.11.0 — güvenlik kapatması, iki katmanlı tarama, olgunluk kapısı, MAD oynaklık
 testi, 90 günün dibi sinyali, mağaza kayması, izleme listesi bildirimi ve
 kendini onaran seçiciler.
+
+
+## Yasal uyarı ve kullanım sorumluluğu
+
+Bu yazılım, pazaryerlerinin **herkese açık ürün sayfalarındaki fiyat bilgisini**
+okumak için yazılmıştır. Amacı kişisel fiyat takibidir.
+
+**Yazılımın tasarım sınırları:**
+
+- Bot koruması **aşılmaz.** Bir pazaryeri CAPTCHA, "robot kontrolü" veya
+  "erişim engellendi" sayfası gösterdiğinde tarama **durur** ve o kaynak
+  atlanır. Engel sayfalarındaki düğmeler tıklanmaz.
+- Tarayıcı kimliği **gizlenmez.** User-Agent olduğu gibi gönderilir;
+  platformlar otomatik erişimi tespit edebilir.
+- Hiçbir pazaryerine **giriş yapılmaz**, hesap açılmaz, kişisel veri toplanmaz.
+- Toplanan veri **satılmaz, paylaşılmaz**; yalnızca kullanıcının kendi
+  makinesindeki SQLite dosyasında kalır.
+- İstekler arasında bekleme süreleri vardır; sunucuya yük bindirmemek
+  hedeflenir.
+
+**Yine de:** her pazaryerinin kendi Kullanım Koşulları (ToS) ve
+`robots.txt` kuralları vardır. Bu kurallara uymak **kullanıcının
+sorumluluğundadır.** Yazılımı çalıştırmadan önce ilgili sitenin koşullarını
+okuyun. Ticari amaçla, yüksek hacimli veya otomatik veri toplama amacıyla
+kullanım bu lisansın kapsamı dışındadır ve yazar sorumluluk kabul etmez.
+
+Bu proje hiçbir pazaryeriyle bağlantılı değildir ve onlar tarafından
+onaylanmamıştır. Trendyol, Hepsiburada, n11 ve Amazon ilgili şirketlerin
+tescilli markalarıdır; burada yalnızca hangi sitelerin desteklendiğini
+belirtmek için kullanılmıştır (nominatif kullanım).
+
+---
+

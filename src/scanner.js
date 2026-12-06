@@ -37,23 +37,6 @@ export function detectBlock(title, bodyText) {
   return BLOCK_MARKERS.some((marker) => sample.includes(marker));
 }
 
-/**
- * Tek düğmeli "alışverişe devam etmek için" geçiş sayfasında düğmeyi bulup
- * tıklar ve düğme etiketini döner; bulamazsa boş dize. Sayfada çalışan bir
- * ifade olarak tutulur ki testler aynı kodu sahte DOM'da çalıştırabilsin.
- */
-export const CONTINUE_INTERSTITIAL_EXPRESSION = `(() => {
-  const sample = (document.title + ' ' + ((document.body && document.body.innerText) || '')).toLowerCase();
-  if (!/devam etmek|continue shopping|continue/.test(sample)) return "";
-  const nodes = [...document.querySelectorAll("button,input[type=submit],a[href]")];
-  const wanted = nodes.find((n) => {
-    const label = ((n.innerText || n.value || "") + " " + (n.name || "") + " " + (n.id || "") + " " + (n.getAttribute("aria-labelledby") || "")).toLowerCase();
-    return /devam|continue/.test(label);
-  });
-  if (!wanted) return "";
-  wanted.click();
-  return (wanted.innerText || wanted.value || "clicked").trim().slice(0, 40);
-})()`;
 
 export class EdgeLaunchError extends Error {
   detail;
@@ -239,30 +222,13 @@ export class CdpPage {
     }
     const sample = String(await this.evaluate("(document.title+' '+(document.body?.innerText||'').slice(0,4000)).toLowerCase()"));
     if (detectBlock("", sample)) {
-      // Amazon'un "alisverise devam etmek icin" ara sayfasi gercek bir
-      // engel degil, tek dugmeli bir gecis. Dugmeye basip devam ediyoruz;
-      // edemezsek engel sayilir.
-      if (await this.passContinueInterstitial())
-        return;
-      throw new SourceBlocked("CAPTCHA veya eri\u015Fim engeli alg\u0131land\u0131");
+      // Pazaryeri bot kontrolu / erisim engeli gosterdiyse TARAMA DURUR.
+      // Engel sayfasi tiklanarak gecılmez; platformun karari esas alinir.
+      throw new SourceBlocked("CAPTCHA veya erişim engeli algılandı — durdu");
     }
     const status = Number(await this.evaluate("performance.getEntriesByType('navigation')[0]?.responseStatus||0"));
     if (status === 403 || status === 429)
       throw new SourceBlocked(`HTTP ${status}`);
-  }
-  // Tek dugmeli "devam et" gecis sayfasini gecer. Basariliysa true.
-  async passContinueInterstitial() {
-    const clicked = await this.evaluate(CONTINUE_INTERSTITIAL_EXPRESSION).catch(() => "");
-    if (!clicked)
-      return false;
-    await sleep(2500 + Math.random() * 1500);
-    const after = String(await this.evaluate("(document.title+' '+(document.body?.innerText||'').slice(0,4000)).toLowerCase()")).catch(() => "");
-    const stillBlocked = detectBlock("", after);
-    if (!stillBlocked) {
-      await sleep(1200 + Math.random() * 900);
-      return true;
-    }
-    return false;
   }
   close() {
     this.socket.close();
@@ -395,14 +361,14 @@ export class EdgeFetcher {
       target = await fetch(`${endpoint}/json/new?${encodeURIComponent("about:blank")}`, { method: "PUT" }).then((r) => r.json());
     }
     this.page = await CdpPage.connect(target.webSocketDebuggerUrl);
-    const realUserAgent = String(version["User-Agent"] || "").replaceAll("HeadlessChrome/", "Chrome/");
-    if (realUserAgent) {
-      await this.page.send("Network.setUserAgentOverride", {
-        userAgent: realUserAgent,
-        acceptLanguage: "tr-TR,tr;q=0.9,en-US;q=0.8,en;q=0.7",
-        platform: "Windows"
-      });
-    }
+    // Tarayıcının kendi User-Agent'ı olduğu gibi kullanılır.
+    // Bot kimliği gizlenmez: pazaryerleri otomatik erişimi tespit edebilmelidir.
+    // Yalnızca dil tercihi ayarlanır (Türkçe fiyat biçimi için).
+    await this.page.send("Network.setUserAgentOverride", {
+      userAgent: String(version["User-Agent"] || ""),
+      acceptLanguage: "tr-TR,tr;q=0.9,en-US;q=0.8,en;q=0.7",
+      platform: "Windows"
+    }).catch(() => {});
   }
   async navigateWithRetry(url, options = {}) {
     try {

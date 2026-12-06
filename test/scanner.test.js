@@ -5,7 +5,7 @@
 // kuruldu. Amaç gerçek sayfayı taklit etmek değil, tespit mantığını kilitlemek.
 import { describe, expect, test } from "bun:test";
 
-import { BLOCK_MARKERS, CONTINUE_INTERSTITIAL_EXPRESSION, detectBlock } from "../src/scanner.js";
+import { BLOCK_MARKERS, detectBlock } from "../src/scanner.js";
 import { evaluateExpression, loadPage, pageText, readFixture } from "./helpers/dom.js";
 
 describe("engel tespiti", () => {
@@ -47,28 +47,22 @@ describe("engel tespiti", () => {
   });
 });
 
-describe("'devam et' geçiş sayfası", () => {
-  test("düğme bulunup tıklanıyor", () => {
+describe("engel sayfası davranışı", () => {
+  test("geçiş sayfası artık engel sayılır (tıklanmaz)", () => {
+    // v0.14.9+: pazaryeri bot kontrolü gösterdiğinde tarama DURUR.
+    // "alışverişe devam et" ara sayfası da engel kabul edilir.
+    const page = loadPage(readFixture("amazon-continue-shopping.html"), "https://www.amazon.com.tr/gp/bot");
+    const { title, body } = pageText(page);
+    expect(detectBlock(title, body)).toBe(true);
+  });
+
+  test("geçiş sayfasındaki düğme tıklanmaz", () => {
     const page = loadPage(readFixture("amazon-continue-shopping.html"), "https://www.amazon.com.tr/gp/bot");
     let clicked = false;
-    // linkedom click() gerçek gezinme yapmaz; tıklamanın çağrıldığını
-    // gözlemlemek için olay dinleyicisi ekliyoruz.
-    for (const node of page.document.querySelectorAll("input[type=submit]"))
+    for (const node of page.document.querySelectorAll("input[type=submit], button, a[href]"))
       node.addEventListener("click", () => { clicked = true; });
-    const result = evaluateExpression(CONTINUE_INTERSTITIAL_EXPRESSION, page);
-    expect(String(result).length).toBeGreaterThan(0);
-    expect(clicked).toBe(true);
-  });
-
-  test("geçiş sayfası olmayan normal sayfada boş döner", () => {
-    const page = loadPage(readFixture("amazon-product.html"), "https://www.amazon.com.tr/dp/B0CDMB5ZQW");
-    expect(evaluateExpression(CONTINUE_INTERSTITIAL_EXPRESSION, page)).toBe("");
-  });
-
-  test("düğme yoksa boş döner (tıklama uydurmaz)", () => {
-    const html = `<!doctype html><html><head><title>Amazon</title></head><body>
-      <p>Alışverişe devam etmek için buraya tıklayın</p><p>Düğme yok.</p></body></html>`;
-    const page = loadPage(html, "https://www.amazon.com.tr/gp/bot");
-    expect(evaluateExpression(CONTINUE_INTERSTITIAL_EXPRESSION, page)).toBe("");
+    const { title, body } = pageText(page);
+    expect(detectBlock(title, body)).toBe(true);
+    expect(clicked).toBe(false);
   });
 });

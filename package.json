@@ -1,10 +1,14 @@
 {
   "name": "dealradar",
   "version": "0.14.9",
-  "description": "Yerel ve gizlilik odakli elektronik fiyat takipcisi",
+  "description": "Türkiye'deki e-ticaret sitelerinde (Trendyol, Hepsiburada, n11, Amazon TR) gerçek indirimi bulan, yerel ve gizlilik odaklı fiyat takipçisi",
   "type": "module",
   "module": "src/index.js",
-  "private": true,
+  "private": false,
+  "license": "MIT",
+  "author": "Anıl Başer",
+  "repository": { "type": "git", "url": "https://github.com/miltech0/dealradar.git" },
+  "keywords": ["fiyat-takip","indirim","trendyol","hepsiburada","n11","amazon-tr","e-ticaret","price-tracker","scraper","bun","windows","privacy"],
   "scripts": {
     "start": "bun run src/index.js",
     "self-test": "bun run src/index.js --self-test",
