@@ -883,3 +883,36 @@ belirtmek için kullanılmıştır (nominatif kullanım).
 
 ---
 
+---
+
+## Katkı
+
+Bu proje kaynak kod olarak paylaşılmıştır; çatal açıp geliştirmek serbesttir.
+
+**Başlamak için:**
+
+```bash
+git clone https://github.com/miltech0/dealradar.git
+cd dealradar
+bun install
+bun test        # 238 test geçmeli
+bun start       # geliştirme modunda çalıştır
+```
+
+**Neye katkı işe yarar:**
+
+- Yeni pazaryeri desteği (`src/marketplaces.js` — seçici tablosu)
+- Ağır bakımın hızlandırılması (`src/database.js`)
+- Test kapsamının artırılması (`test/`)
+- Arayüz iyileştirmeleri (`src/web/ui.html`)
+- Engel tespit imzalarının güncellenmesi (`src/scanner.js` → `BLOCK_MARKERS`)
+
+**Kurallar:**
+
+- `bun test` yeşil olmalı, test kırılırsa kabul edilmez
+- Bot korumasını atlatmaya yönelik değişiklikler (`HeadlessChrome` gizleme,
+  CAPTCHA/ara sayfa otomatik geçme) **kabul edilmez.** Bu proje platformların
+  kararına saygı duyar.
+- Kişisel veri toplayan özellik eklenmez.
+
+---
