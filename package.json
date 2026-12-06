@@ -1,0 +1,23 @@
+{
+  "name": "dealradar",
+  "version": "0.14.9",
+  "description": "Yerel ve gizlilik odakli elektronik fiyat takipcisi",
+  "type": "module",
+  "module": "src/index.js",
+  "private": true,
+  "scripts": {
+    "start": "bun run src/index.js",
+    "self-test": "bun run src/index.js --self-test",
+    "build": "bun build src/index.js --compile --minify --windows-hide-console --outfile dist/DealRadar.exe",
+    "build:portable": "bun build src/index.js --compile --minify --windows-hide-console --windows-icon=assets/DealRadar.ico --outfile dist/DealRadar.exe",
+    "test": "bun test",
+    "fixtures": "bun run probe/capture-fixtures.js"
+  },
+  "devDependencies": {
+    "bun-types": "latest",
+    "linkedom": "^0.18.15"
+  },
+  "engines": {
+    "bun": ">=1.1.0"
+  }
+}

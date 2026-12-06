@@ -1,0 +1,46 @@
+# Bağımlılıklar
+node_modules/
+.bun/
+
+# Derleme çıktısı
+dist/
+*.exe
+!assets/neutralino-native.exe
+
+# Çalışma zamanı verisi (asla commit edilmez)
+*.log
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+*.db
+*.sqlite
+config.json
+*.pid
+telegram.json
+
+# Sırlar
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+secrets.json
+credentials.json
+
+# Kişisel veri / çıktı
+*.csv
+veri/
+fotolar/
+cikti/
+raporlar/
+
+# Ortamlar
+.venv/
+venv/
+
+# Geçici
+.builcheck/
+tmp/
+.DS_Store
+Thumbs.db

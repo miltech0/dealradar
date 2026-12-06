@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="application-name" content="DealRadar">
+  <meta name="theme-color" id="themeColor" content="#090f1a">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <title>DealRadar</title>
+  <style>
+    :root{font-family:"Segoe UI",Arial,sans-serif;font-size:14px;color-scheme:dark;--bg:#090f1a;--surface:#111a29;--surface2:#172236;--surface3:#1a3150;--text:#edf4ff;--text2:#c4d0e0;--muted:#91a2b9;--border:#29384d;--strong:#43546c;--line:#223047;--primary:#3b82f6;--good:#23b26d;--warn:#e6a23c;--bad:#ef6259;--shadow:#0007;--input:#0d1624}
+    :root[data-theme="light"]{color-scheme:light;--bg:#eef2f7;--surface:#fff;--surface2:#f4f7fa;--surface3:#edf5ff;--text:#172033;--text2:#46566c;--muted:#607087;--border:#dbe2ea;--strong:#bbc7d5;--line:#edf1f5;--primary:#1769d2;--good:#16814b;--warn:#9a6700;--bad:#c9372c;--shadow:#1e293b12;--input:#fff}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);transition:.18s;background-color:.18s}.shell{max-width:1120px;margin:auto;padding:22px}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}.brand{display:flex;align-items:center;gap:12px}.brand img{width:48px;height:48px;filter:drop-shadow(0 4px 8px #0004)}h1{font-size:30px;line-height:1;margin:0 0 7px}.sub,.muted{color:var(--muted)}.top-actions,.actions,.toolbar,.foot{display:flex;align-items:center;gap:9px}.badge{background:#e5f7ed;color:#14733b;border:1px solid #b8e7ca;border-radius:20px;padding:8px 13px;font-weight:650}.badge.error{background:#fff1f0;color:#b42318;border-color:#f0b8b4}
+    .card{background:var(--surface);border:1px solid var(--border);border-radius:12px;box-shadow:0 4px 15px var(--shadow)}.tabs{display:flex;border-bottom:1px solid var(--border);padding:0 14px;overflow:auto}.tab{border:0;background:transparent;padding:15px 18px;font-weight:650;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap}.tab.active{color:var(--primary);border-bottom-color:var(--primary)}.panel{display:none;padding:20px}.panel.active{display:block}
+    button,.button{border:1px solid var(--strong);background:var(--surface);color:var(--text2);border-radius:7px;padding:9px 14px;font:inherit;font-weight:600;cursor:pointer;text-decoration:none}.primary{background:var(--primary)!important;color:#fff!important;border-color:var(--primary)!important}.danger{color:var(--bad)}button:hover,.button:hover{filter:brightness(.96)}button:disabled{opacity:.5;cursor:default}input,select{padding:8px 10px;border:1px solid var(--strong);border-radius:7px;background:var(--input);color:var(--text);font:inherit}.grow{flex:1}.toolbar{margin:0 0 13px;flex-wrap:wrap}.toolbar input{min-width:220px}.toolbar select{min-width:135px}
+    .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}.kpi{padding:16px}.kpi strong{font-size:25px;display:block;margin-top:7px}.kpi small{color:var(--muted)}.section-title{display:flex;justify-content:space-between;align-items:center;margin:18px 0 10px}.section-title h2{font-size:17px;margin:0}.health-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.health{padding:13px}.health-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}.dot{width:9px;height:9px;border-radius:50%;background:var(--muted)}.dot.healthy{background:var(--good)}.dot.blocked{background:var(--bad)}.dot.waiting{background:var(--warn)}.health p{margin:5px 0;color:var(--muted);font-size:12px;line-height:1.4}.insight{padding:15px;border-left:4px solid var(--primary);margin-top:14px}
+    fieldset{border:1px solid var(--border);border-radius:9px;padding:16px;margin:0 0 15px}legend{padding:0 7px;font-weight:650}.grid{display:grid;grid-template-columns:1fr 125px 1fr 125px;gap:12px 14px;align-items:center}
+    .grid.checks{grid-template-columns:1fr 1fr;gap:8px 18px;margin-top:12px}
+    .grid.checks label{display:flex;gap:8px;align-items:center;cursor:pointer}
+    .grid.checks input{width:auto;margin:0;accent-color:var(--primary)}label{color:var(--text2)}.coverage{margin:13px 0 0;color:var(--muted);font-size:13px}.status-box{border:1px solid var(--border);border-radius:9px;padding:15px;margin:16px 0}.status-title{font-size:13px;color:var(--muted);margin-bottom:7px}#status{font-size:16px;font-weight:650;min-height:34px}.bar{height:8px;background:var(--surface2);border-radius:8px;overflow:hidden;margin:10px 0}.bar span{display:block;height:100%;width:0;background:var(--primary)}.bar.indeterminate span{width:40%!important;animation:scan 1.2s infinite ease-in-out}@keyframes scan{0%{margin-left:-40%}100%{margin-left:100%}}.stats{color:var(--muted);white-space:pre-line;line-height:1.55}.log-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:7px}.history{border:1px solid var(--border);border-radius:9px;padding:0;margin:0;list-style:none;height:180px;min-height:120px;max-height:65vh;overflow:auto;resize:vertical}.history.expanded{height:52vh}.history li{padding:9px 12px;border-bottom:1px solid var(--line);overflow-wrap:anywhere;line-height:1.45}.note{color:var(--warn)}
+    .table-wrap{border:1px solid var(--border);border-radius:9px;overflow:auto;max-height:510px}table{width:100%;border-collapse:collapse;background:var(--surface)}th{position:sticky;top:0;z-index:1;background:var(--surface2);text-align:left;padding:10px;border-bottom:1px solid var(--border);color:var(--text2);white-space:nowrap}td{padding:10px;border-bottom:1px solid var(--line);vertical-align:middle}tbody tr:hover{background:var(--surface3)}.product{min-width:270px}.empty{text-align:center;color:var(--muted);padding:42px}.foot{justify-content:space-between;margin-top:12px;color:var(--muted)}.tag{display:inline-block;padding:4px 8px;border-radius:13px;background:var(--surface2);white-space:nowrap}.tag.good{background:#16814b24;color:var(--good)}.tag.warn{background:#e6a23c24;color:var(--warn)}.row-actions{display:flex;gap:6px}.row-actions button{padding:6px 9px}.star{color:#f5b82e}.confidence{font-weight:700;color:var(--good)}
+    .modal{position:fixed;inset:0;background:#0009;display:none;align-items:center;justify-content:center;padding:20px;z-index:20}.modal.open{display:flex}.modal-card{width:min(760px,96vw);max-height:88vh;overflow:auto;padding:20px}.modal-head{display:flex;justify-content:space-between;gap:18px}.modal-head h2{margin:0;font-size:19px}.modal-close{padding:4px 9px}.chart{height:230px;margin:18px 0;border:1px solid var(--border);border-radius:9px;background:var(--surface2);padding:10px}.chart svg{width:100%;height:100%;overflow:visible}.chart-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.chart-stat{background:var(--surface2);border-radius:8px;padding:11px}.chart-stat small{display:block;color:var(--muted);margin-bottom:5px}.toast{position:fixed;right:22px;bottom:22px;background:var(--surface2);border:1px solid var(--strong);border-radius:9px;padding:12px 16px;box-shadow:0 8px 28px #0007;display:none;z-index:30}.toast.show{display:block}
+    @media(max-width:900px){.kpis,.health-grid{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr 120px}.top{align-items:flex-start}.sub{max-width:420px}.chart-stats{grid-template-columns:repeat(2,1fr)}}
+
+    /* ---- Arayüz cilası (v0.14) ---- */
+    /* Dar pencere: gövdeye sabit genişlik verilmişti, pencere daraltılınca
+       yatay kaydırma çıkıyordu. Artık 360px'e kadar sığıyor. */
+    body{min-width:0}
+    @media(max-width:720px){
+      .shell{padding:12px}
+      h1{font-size:22px}
+      .brand img{width:36px;height:36px}
+      .top{flex-direction:column;align-items:stretch;gap:10px}
+      .top-actions{flex-wrap:wrap}
+      .sub{max-width:none;font-size:12px}
+      .kpis,.health-grid,.chart-stats{grid-template-columns:1fr 1fr}
+      .grid,.grid.checks{grid-template-columns:1fr}
+      .toolbar input{min-width:0;width:100%}
+      .toolbar select{min-width:0;flex:1}
+      .tabs{padding:0 6px}
+      .tab{padding:12px 12px;font-size:13px}
+      .panel{padding:12px}
+      .table-wrap{max-height:60vh}
+      table{font-size:12px}
+      th,td{padding:7px}
+      .product{min-width:190px}
+      .modal-card{padding:14px}
+      .toast{left:12px;right:12px;bottom:12px}
+    }
+    @media(max-width:420px){
+      .kpis,.health-grid,.chart-stats{grid-template-columns:1fr}
+      .product{min-width:150px}
+    }
+    /* Sıralanabilir tablo başlıkları */
+    th[data-sortable]{cursor:pointer;user-select:none;position:relative;padding-right:22px}
+    th[data-sortable]:hover{background:var(--surface3)}
+    th[data-sortable]::after{content:"";position:absolute;right:8px;top:50%;transform:translateY(-50%);border:4px solid transparent;border-top-color:var(--strong);margin-top:2px;opacity:.5}
+    th[data-sortable][data-dir="asc"]::after{border-top-color:transparent;border-bottom-color:var(--primary);margin-top:-6px;opacity:1}
+    th[data-sortable][data-dir="desc"]::after{border-top-color:var(--primary);margin-top:2px;opacity:1}
+    /* Yükleme göstergesi: tepede ince ilerleme çubuğu */
+    #busyBar{position:fixed;top:0;left:0;height:2px;width:0;background:var(--primary);opacity:0;transition:width .25s,opacity .25s;z-index:40}
+    body.busy #busyBar{opacity:1;width:72%;transition:width 8s linear,opacity .25s}
+    /* Kısayol yardım penceresi */
+    .kbd{display:inline-block;min-width:20px;padding:2px 6px;border:1px solid var(--strong);border-bottom-width:2px;border-radius:5px;background:var(--surface2);font:inherit;font-size:12px;font-weight:700;text-align:center}
+    .shortcut-list{display:grid;grid-template-columns:1fr auto;gap:9px 16px;margin:14px 0 0;align-items:center}
+    .shortcut-list span{color:var(--text2)}
+    /* Açılış perdesi (v0.14.9): pencere açılır açılmaz dolu görünür.
+       Öncesinde pencere boş/karanlık kalıyordu, kullanıcı "hiçbir şey olmadı"
+       diye düşünüyordu. Bu katman saf HTML/CSS: JS beklemez, ilk karede çizilir. */
+    #bootSplash{position:fixed;inset:0;z-index:60;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:opacity .28s ease}
+    #bootSplash.gone{opacity:0;pointer-events:none}
+    #bootSplash .bs-logo{width:66px;height:66px;filter:drop-shadow(0 10px 22px #0007)}
+    #bootSplash .bs-title{font-size:21px;font-weight:700;letter-spacing:.3px}
+    #bootSplash .bs-ring{width:28px;height:28px;border:3px solid var(--border);border-top-color:var(--primary);border-radius:50%;animation:bsSpin .85s linear infinite}
+    #bootSplash .bs-sub{color:var(--muted);font-size:13px;min-height:18px}
+    @keyframes bsSpin{to{transform:rotate(360deg)}}
+  </style>
+</head>
+<body>
+<div id="bootSplash" role="status" aria-live="polite">
+  <img class="bs-logo" src="/favicon.svg" alt="">
+  <div class="bs-title">DealRadar</div>
+  <div class="bs-ring"></div>
+  <div class="bs-sub" id="bootSplashText">Arayüz hazırlanıyor…</div>
+</div>
+<div id="busyBar"></div>
+<div class="modal" id="shortcutModal" aria-hidden="true">
+  <div class="modal-card card">
+    <div class="modal-head"><h2>Klavye kısayolları</h2><button class="modal-close" id="closeShortcuts" title="Kapat">✕</button></div>
+    <div class="shortcut-list">
+      <span>Sekmeler arasında geçiş</span><span><span class="kbd">1</span> … <span class="kbd">6</span></span>
+      <span>Açık sekmeyi yenile</span><span><span class="kbd">R</span></span>
+      <span>Odak: sekmenin arama kutusu</span><span><span class="kbd">/</span></span>
+      <span>Tablo sıralamasını temizle</span><span><span class="kbd">S</span></span>
+      <span>Bu pencere</span><span><span class="kbd">?</span></span>
+      <span>Kapat / odaktan çık</span><span><span class="kbd">Esc</span></span>
+    </div>
+    <p class="muted" style="margin-top:14px">Tablo başlıklarına tıklayarak da sıralayabilirsin; aynı başlığa ikinci tıklama yönü çevirir.</p>
+  </div>
+</div>
+<main class="shell">
+  <header class="top">
+    <div class="brand"><img src="/favicon.svg" alt=""><div><h1>DealRadar</h1><div class="sub">v0.14.8 • Yerel ve gizlilik odaklı elektronik fiyat takipçisi</div></div></div>
+    <div class="top-actions"><button id="themeToggle">Açık mod</button><div class="badge" id="runningBadge">● Program çalışıyor</div></div>
+  </header>
+  <section class="card">
+    <nav class="tabs">
+      <button class="tab active" data-tab="dashboard">Özet</button>
+      <button class="tab" data-tab="scan">Tarama</button>
+      <button class="tab" data-tab="products">Son ürünler <span id="productBadge"></span></button>
+      <button class="tab" data-tab="watchlist">İzleme listesi <span id="watchBadge"></span></button>
+      <button class="tab" data-tab="deals">İndirimler <span id="dealBadge"></span></button>
+      <button class="tab" data-tab="compare">Karşılaştır <span id="compareBadge"></span></button>
+    </nav>
+    <section class="panel active" id="dashboardPanel">
+      <div class="kpis">
+        <div class="card kpi"><small>Takip edilen ürün</small><strong id="kpiProducts">0</strong></div>
+        <div class="card kpi"><small>Fiyat ölçümü</small><strong id="kpiObservations">0</strong></div>
+        <div class="card kpi"><small>Doğrulanmış fırsat</small><strong id="kpiDeals">0</strong></div>
+        <div class="card kpi"><small>Hedefe ulaşan</small><strong id="kpiTargets">0</strong></div>
+      </div>
+      <div class="section-title"><h2>Mağaza sağlığı</h2><button id="refreshDashboard">Yenile</button></div>
+      <div class="health-grid" id="healthGrid"></div>
+      <div class="card insight" id="insight">Veriler hazırlanıyor...</div>
+      <div class="section-title"><h2>En yeni güçlü fırsatlar</h2><span class="muted">Ürün sayfasında doğrulanan kayıtlar</span></div>
+      <div class="table-wrap"><table><thead><tr><th>Mağaza</th><th class="product">Ürün</th><th>Fiyat</th><th>İndirim</th><th>Güven</th><th></th></tr></thead><tbody id="topDealRows"></tbody></table></div>
+    </section>
+    <section class="panel" id="scanPanel">
+      <fieldset><legend>Fırsat kuralları</legend><div class="grid">
+        <label for="threshold">İndirim eşiği (%)</label><input id="threshold" type="number" min="5" max="90">
+        <label for="minimum">Minimum ürün fiyatı (TL)</label><input id="minimum" type="number" min="0">
+        <label for="intervalMin">En kısa bekleme (dakika)</label><input id="intervalMin" type="number" min="10" max="1440">
+        <label for="intervalMax">En uzun bekleme (dakika)</label><input id="intervalMax" type="number" min="10" max="2880">
+        <label for="categoriesPerMarketplace">Mağaza başına kategori</label><input id="categoriesPerMarketplace" type="number" min="1" max="8">
+        <label for="pagesPerVisit">Kategori başına sayfa</label><input id="pagesPerVisit" type="number" min="1" max="3">
+        <label for="scanConcurrency">Eşzamanlı mağaza</label><input id="scanConcurrency" type="number" min="1" max="3" title="Aynı anda kaç mağaza taranacak. 1 = sırayla (en az RAM), 2 = varsayılan, 3 = en hızlı ama en çok RAM.">
+        <label for="hotSweepBudget">Sıcak takip (mağaza başına ürün)</label><input id="hotSweepBudget" type="number" min="0" max="120">
+        <label for="maturityMinObservations">Doğrulama için en az ölçüm</label><input id="maturityMinObservations" type="number" min="1" max="20">
+        <label for="maturityMinSpanHours">Doğrulama için en az süre (saat)</label><input id="maturityMinSpanHours" type="number" min="0" max="168">
+        <label for="declaredTolerance">Beyan edilen liste fiyatı toleransı (%)</label><input id="declaredTolerance" type="number" min="0" max="100">
+        <label for="healthEmptyStreak">Sağlık uyarısı: üst üste boş tur</label><input id="healthEmptyStreak" type="number" min="1" max="20">
+        <label for="healthAlertHours">Sağlık uyarısı: sessizlik sınırı (saat)</label><input id="healthAlertHours" type="number" min="2" max="720">
+      </div>
+      <div class="grid checks">
+        <label for="requireMatureEvidence"><input id="requireMatureEvidence" type="checkbox"> Olgunlaşmamış sinyalleri "doğrulanmış" sayma</label>
+        <label for="notifyMarketplaceDeals"><input id="notifyMarketplaceDeals" type="checkbox"> Pazaryeri beyanı indirimleri bildir</label>
+        <label for="notifyProvisional"><input id="notifyProvisional" type="checkbox"> Erken sinyalleri de bildir</label>
+        <label for="notifyPhoto"><input id="notifyPhoto" type="checkbox"> Bildirimlere ürün fotoğrafı ekle (kapalıyken mesaj kısadır)</label>
+        <label for="notifyCooldown">Aynı ürün için bekleme (saat)</label><input id="notifyCooldown" type="number" min="1" max="168" title="Bu süre dolmadan aynı ürün için tekrar mesaj gitmez. Varsayılan 24 saat.">
+        <label for="notifyRepeatDrop">Tekrar bildirim için ek düşüş (%)</label><input id="notifyRepeatDrop" type="number" min="0" max="50" step="1" title="Bekleme süresi dolmadan tekrar haber vermek için fiyatın en az bu kadar daha düşmesi gerekir.">
+        <label for="capDeclaredReference"><input id="capDeclaredReference" type="checkbox"> Şişirilmiş liste fiyatını referans alma</label>
+        <label for="healthAlertsEnabled"><input id="healthAlertsEnabled" type="checkbox"> Sessiz bozulma alarmı gönder</label>
+        <label for="compareMarketplaces"><input id="compareMarketplaces" type="checkbox"> Mağazalar arası ürün eşleştirmesi</label>
+        <label for="compareWatchAlerts"><input id="compareWatchAlerts" type="checkbox"> Takip ettiğim ürün başka mağazada ucuzsa bildir</label>
+        <label for="compareMinSavings">Eşleştirmede en az fark (%)</label><input id="compareMinSavings" type="number" min="0" max="90">
+        <label for="compareAlertGap">Fiyat farkı uyarısı eşiği (%)</label><input id="compareAlertGap" type="number" min="1" max="90">
+      </div><p class="coverage" id="coverage">Tarama kapsamı hazırlanıyor...</p></fieldset>
+      <div class="actions"><button class="primary" id="save">Ayarları kaydet</button><button id="scanNow">Tüm mağazaları şimdi tara</button><button id="pause">Duraklat</button></div>
+      <div class="status-box"><div class="status-title">Program şu anda ne yapıyor?</div><div id="status">Hazırlanıyor...</div><div class="bar" id="progress"><span id="progressBar"></span></div><div class="stats" id="stats"></div></div>
+      <div class="log-head"><div class="status-title">Son işlemler</div><div><button id="copyLog">Günlüğü kopyala</button> <button id="toggleLog">Günlüğü genişlet</button></div></div>
+      <ul class="history" id="activity"><li>Arayüz hazırlanıyor...</li></ul>
+      <p class="note">Pencerenin X düğmesine bastığında tarama motoru ve DealRadar tamamen kapanır.</p>
+    </section>
+    <section class="panel" id="productsPanel">
+      <div class="toolbar"><input class="grow" id="productSearch" placeholder="Ürün veya mağaza ara..."><select id="productCategory" title="Kategoriye göre süz: yalnızca ekran kartları gibi"><option value="">Tüm kategoriler</option></select><select id="productSite"><option value="">Tüm mağazalar</option><option>trendyol</option><option>hepsiburada</option><option>n11</option><option>amazon</option></select><button id="refreshProducts">Yenile</button></div>
+      <div class="table-wrap"><table><thead><tr><th>Ölçüm</th><th>Mağaza</th><th class="product">Ürün</th><th>Fiyat</th><th>Geçmiş</th><th></th></tr></thead><tbody id="productRows"></tbody></table></div>
+      <div class="foot"><span id="productCount">Bu oturumda 0 ürün</span><span>Grafik için “Geçmiş”e bas</span></div>
+    </section>
+    <section class="panel" id="watchlistPanel">
+      <div class="toolbar"><input class="grow" id="watchSearch" placeholder="İzleme listesinde ara..."><button id="refreshWatchlist">Yenile</button></div>
+      <div class="table-wrap"><table><thead><tr><th>Durum</th><th>Mağaza</th><th class="product">Ürün</th><th>Güncel</th><th>Hedef</th><th>En düşük</th><th></th></tr></thead><tbody id="watchRows"></tbody></table></div>
+      <div class="foot"><span id="watchCount">0 izlenen ürün</span><span>Hedefe ulaşan ürünler yeşil gösterilir</span></div>
+    </section>
+    <section class="panel" id="dealsPanel">
+      <div class="toolbar"><input class="grow" id="dealSearch" placeholder="Fırsatlarda ara..."><select id="dealSite"><option value="">Tüm mağazalar</option><option>trendyol</option><option>hepsiburada</option><option>n11</option><option>amazon</option></select><select id="dealMin"><option value="0">Tüm indirimler</option><option value="30">%30 ve üzeri</option><option value="40">%40 ve üzeri</option><option value="50">%50 ve üzeri</option></select><select id="dealSort"><option value="date">En yeni</option><option value="discount">En yüksek indirim</option><option value="confidence">En yüksek güven</option><option value="price">En düşük fiyat</option></select><a class="button" href="/export/deals.csv" download>CSV dışa aktar</a></div>
+      <div class="table-wrap"><table><thead><tr><th>Tarih</th><th>Mağaza</th><th class="product">Ürün</th><th>Önceki</th><th>Yeni</th><th>İndirim</th><th>Güven puanı</th><th></th></tr></thead><tbody id="dealRows"></tbody></table></div>
+      <div class="foot"><span id="dealCount">0 kayıtlı indirim</span><span>Güven puanı ölçüm sayısı + ürün sayfası doğrulamasına dayanır</span></div>
+    </section>
+    <section class="panel" id="comparePanel">
+      <div class="toolbar"><input class="grow" id="compareSearch" placeholder="Ürün adında ara..."><select id="compareMin"><option value="8">%8 ve üzeri fark</option><option value="15">%15 ve üzeri</option><option value="25">%25 ve üzeri</option><option value="40">%40 ve üzeri</option></select><select id="compareSite"><option value="">Tüm mağazalar</option><option>trendyol</option><option>hepsiburada</option><option>n11</option><option>amazon</option></select><button id="compareRefresh">Yenile</button></div>
+      <div class="table-wrap"><table><thead><tr><th>Ürün</th><th>En ucuz</th><th>Fiyatlar</th><th>Fark</th><th></th></tr></thead><tbody id="compareRows"></tbody></table></div>
+      <div class="foot"><span id="compareCount">0 eşleşme</span><span>Aynı ürün farklı mağazalarda — başlık, marka, model kodu ve fiyat bandı karşılaştırılır</span></div>
+    </section>
+  </section>
+</main>
+<div class="modal" id="historyModal"><div class="card modal-card"><div class="modal-head"><div><h2 id="historyTitle">Fiyat geçmişi</h2><div class="muted" id="historyMeta"></div></div><button class="modal-close" id="closeHistory">✕</button></div><div class="chart" id="historyChart"></div><div class="chart-stats" id="historyStats"></div><div class="actions" style="margin-top:16px"><button class="primary" id="watchFromHistory">İzleme listesine ekle</button><button id="openFromHistory">Mağazada aç</button></div></div></div>
+<div class="toast" id="toast"></div>
+<script>
+  const $=id=>document.getElementById(id),esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),money=value=>value==null?'—':new Intl.NumberFormat('tr-TR',{style:'currency',currency:'TRY',maximumFractionDigits:2}).format(value);
+  let currentTheme=localStorage.getItem('dealradar-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'),latestActivity=[],products=[],deals=[],watchlist=[],matches=[],currentHistory=null;
+  function applyTheme(theme){currentTheme=theme;document.documentElement.dataset.theme=theme;$('themeColor').content=theme==='dark'?'#090f1a':'#eef2f7';$('themeToggle').textContent=theme==='dark'?'Açık mod':'Koyu mod'}
+  applyTheme(currentTheme);
+  // Sunucu bu yer tutucuyu her açılışta rastgele bir oturum token'ıyla değiştirir.
+  const DR_TOKEN='%%DEALRADAR_TOKEN%%';
+  async function api(path,method='GET',body=null){const options={method,headers:{'content-type':'application/json','x-dealradar-token':DR_TOKEN}};if(body!==null)options.body=JSON.stringify(body);const response=await fetch(path,options);const type=response.headers.get('content-type')||'';const result=type.includes('json')?await response.json():await response.text();if(!response.ok)throw new Error(result.error||'İşlem başarısız.');return result}
+  function toast(message){$('toast').textContent=message;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2400)}
+  function showError(error){const message=error.message||String(error);if(/failed to fetch|fetch failed/i.test(message)){$('runningBadge').textContent='● Program motoruna ulaşılamıyor';$('runningBadge').classList.add('error');$('status').textContent='Yerel program motoruyla bağlantı kesildi. DealRadar penceresini kapatıp yeniden aç.';return}toast(message)}
+  function dateText(value){return value?new Date(value).toLocaleString('tr-TR'):'Henüz yok'}
+  function settings(){return{dropThresholdPercent:Number($('threshold').value),minimumPriceTry:Number($('minimum').value),intervalMinMinutes:Number($('intervalMin').value),intervalMaxMinutes:Number($('intervalMax').value),pagesPerVisit:Number($('pagesPerVisit').value),categoriesPerMarketplace:Number($('categoriesPerMarketplace').value),scanConcurrency:Number($('scanConcurrency').value),hotSweepBudget:Number($('hotSweepBudget').value),maturityMinObservations:Number($('maturityMinObservations').value),maturityMinSpanHours:Number($('maturityMinSpanHours').value),requireMatureEvidence:$('requireMatureEvidence').checked,notifyMarketplaceDeals:$('notifyMarketplaceDeals').checked,notifyProvisional:$('notifyProvisional').checked,notifyPhoto:$('notifyPhoto').checked,notifyCooldownHours:Number($('notifyCooldown').value),notifyRepeatDropPercent:Number($('notifyRepeatDrop').value),capDeclaredReference:$('capDeclaredReference').checked,declaredReferenceTolerancePercent:Number($('declaredTolerance').value),healthAlertsEnabled:$('healthAlertsEnabled').checked,healthEmptyStreak:Number($('healthEmptyStreak').value),healthAlertHours:Number($('healthAlertHours').value),compareMarketplaces:$('compareMarketplaces').checked,compareWatchAlerts:$('compareWatchAlerts').checked,compareMinSavingsPercent:Number($('compareMinSavings').value),compareAlertMinGapPercent:Number($('compareAlertGap').value),enabledMarketplaces:['trendyol','hepsiburada','n11','amazon']}}
+  async function save(notify=true){await api('/config','POST',settings());if(notify)toast('Ayarlar kaydedildi.')}
+  async function refreshStatus(){
+    const s=await api('/status');$('runningBadge').textContent='● Program çalışıyor';$('runningBadge').classList.remove('error');$('status').textContent=s.status;$('pause').textContent=s.paused?'Devam et':'Duraklat';
+    const percent=Math.max(0,Math.min(100,Number(s.progressPercent||0)));$('progressBar').style.width=percent+'%';$('progress').classList.toggle('indeterminate',s.scanning&&percent===0);
+    $('stats').textContent='Veritabanındaki toplam ürün: '+s.products+'  •  Toplam fiyat ölçümü: '+s.observations+'  •  Doğrulanmış indirim: '+(s.verifiedDeals??s.deals)+'  •  Erken sinyal: '+(s.provisionalDeals??0)+'  •  İzlenen: '+s.watchlistCount+'\\nBu tur: '+s.cycleProducts+' ürün  •  '+s.cycleDeals+' indirim  •  Mağaza: '+s.cycleSitesCompleted+'/'+s.cycleSitesTotal+'  •  Kategori: '+s.cycleCategoriesCompleted+'/'+s.cycleCategoriesTotal+'  •  Sıcak takip: '+s.hotCompleted+'/'+s.hotTotal;
+    $('coverage').textContent='Katalog: '+s.catalogCategories+' mağaza-kategori rotası  •  Her tam tur: 4 mağaza × '+$('categoriesPerMarketplace').value+' kategori × '+$('pagesPerVisit').value+' sayfa';
+    latestActivity=s.activity||[];$('activity').innerHTML=latestActivity.map(x=>'<li>'+esc(x)+'</li>').join('')||'<li>Henüz işlem yok.</li>';
+    $('kpiProducts').textContent=s.products;$('kpiObservations').textContent=s.observations;$('kpiDeals').textContent=(s.verifiedDeals??s.deals);$('kpiTargets').textContent=s.watchTargetsMet||0;
+  }
+  async function refreshDashboard(){
+    const d=await api('/dashboard');const labels={healthy:'Sağlıklı',blocked:'Koruma beklemesi',waiting:'Tekrar denenecek',new:'İlk tarama bekleniyor'};
+    $('healthGrid').innerHTML=d.marketplaces.map(x=>'<div class="card health"><div class="health-top"><strong>'+esc(x.marketplace)+'</strong><span class="dot '+x.status+'"></span></div><span class="tag '+(x.status==='healthy'?'good':x.status==='blocked'?'warn':'')+'">'+labels[x.status]+'</span><p>Son başarı: '+dateText(x.lastSuccess)+'</p><p>'+(x.lastSuccess?x.lastProducts+' ürün • '+x.lastCategories+' kategori':esc(x.lastError||'Henüz veri yok'))+'</p></div>').join('');
+    const healthy=d.marketplaces.filter(x=>x.status==='healthy').length,blocked=d.marketplaces.filter(x=>x.status==='blocked').length;
+    $('insight').innerHTML='<strong>Akıllı özet:</strong> '+healthy+'/4 mağaza sağlıklı. '+(blocked?blocked+' mağaza ban riskini azaltmak için otomatik beklemede.':'Aktif engel koruması yok.')+' İzleme listesinde '+d.watchlistCount+' ürün var; '+d.watchTargetsMet+' tanesi hedef fiyata ulaştı.'+(function(){const drift=(d.drift||[]).filter(x=>Math.abs(Number(x.percent))>=1).map(x=>esc(x.marketplace)+' %'+Number(x.percent).toFixed(1)).join(' · ');return drift?' Son 24 saatte mağaza geneli fiyat değişimi: '+drift+'.':''})();
+    $('topDealRows').innerHTML=d.topDeals.length?d.topDeals.map(x=>'<tr><td>'+esc(x.marketplace)+'</td><td>'+esc(x.title)+'</td><td>'+money(x.currentPrice)+'</td><td><span class="tag good">%'+Number(x.dropPercent).toFixed(1)+'</span></td><td class="confidence">'+x.confidenceScore+'/100</td><td><button data-history="'+esc(x.marketplace)+'|'+esc(x.externalId)+'">Geçmiş</button></td></tr>').join(''):'<tr><td colspan="6" class="empty">Henüz doğrulanmış fırsat yok.</td></tr>';
+  }
+  function productFilter(){const q=$('productSearch').value.toLocaleLowerCase('tr-TR'),site=$('productSite').value;return products.filter(x=>(!site||x.marketplace===site)&&(!q||(x.title+' '+x.marketplace).toLocaleLowerCase('tr-TR').includes(q)))}
+  const CATEGORY_LABELS={laptop:'Laptop',masaustu:'Masaüstü',"ekran-karti":'Ekran Kartı',islemci:'İşlemci',anakart:'Anakart',ram:'RAM Bellek',ssd:'SSD',"hard-disk":'Hard Disk',"power-supply":'Güç Kaynağı',ups:'Kesintisiz Güç',kasa:'Kasa',sogutucu:'Soğutucu',monitor:'Monitör',telefon:'Cep Telefonu',tablet:'Tablet',televizyon:'Televizyon',kulaklik:'Kulaklık',hoparlor:'Hoparlör',klavye:'Klavye',mouse:'Mouse',konsol:'Oyun Konsolu',"akilli-saat":'Akıllı Saat',kamera:'Kamera',yazici:'Yazıcı',ag:'Modem / Ağ',projeksiyon:'Projeksiyon',diger:'Diğer'};
+  function categoryName(key){return CATEGORY_LABELS[key]||key}
+  function productFilter(){const q=$('productSearch').value.toLocaleLowerCase('tr-TR'),site=$('productSite').value,cat=$('productCategory').value;return products.filter(x=>(!site||x.marketplace===site)&&(!cat||x.category===cat)&&(!q||(x.title+' '+x.marketplace).toLocaleLowerCase('tr-TR').includes(q)))}
+  function renderProducts(){const items=productFilter(),cat=$('productCategory').value;$('productCount').textContent=(cat?'Bu kategoride ':'Bu oturumda ')+items.length+' ürün';$('productBadge').textContent=products.length?'('+products.length+')':'';$('productRows').innerHTML=items.length?items.map(x=>'<tr><td>'+dateText(x.observedAt)+'</td><td>'+esc(x.marketplace)+'</td><td>'+esc(x.title)+(x.category&&x.category!=='diger'?' <span class="tag">'+esc(categoryName(x.category))+'</span>':'')+'</td><td>'+money(x.currentPrice)+(x.currentPrice<=x.lowestPrice?' <span class="tag good">En düşük</span>':'')+'</td><td>'+x.observationCount+' ölçüm</td><td><div class="row-actions"><button data-history="'+esc(x.marketplace)+'|'+esc(x.externalId)+'">Geçmiş</button><button class="'+(x.isWatched?'star':'')+'" data-watch="'+esc(x.marketplace)+'|'+esc(x.externalId)+'">'+(x.isWatched?'★':'☆')+'</button><button data-open="'+esc(x.url)+'">Aç</button></div></td></tr>').join(''):'<tr><td colspan="6" class="empty">Filtreye uyan ürün yok.</td></tr>'}
+  function fillCategories(list){const sel=$('productCategory'),cur=sel.value;const counts={};for(const c of list||[])counts[c.category]=c.count;const keys=Object.keys(CATEGORY_LABELS).filter(k=>counts[k]);sel.innerHTML='<option value="">Tüm kategoriler</option>'+keys.sort((a,b)=>counts[b]-counts[a]).map(k=>'<option value="'+esc(k)+'">'+esc(CATEGORY_LABELS[k])+' ('+counts[k]+')</option>').join('');if(cur&&counts[cur])sel.value=cur}
+  async function refreshProducts(){const cat=$('productCategory').value;const q=cat?'?category='+encodeURIComponent(cat)+'&all=1':'';const r=await api('/products/recent'+q);products=r.items||[];fillCategories(r.categories);renderProducts()}
+  function applyCategory(){refreshProducts()}
+  function renderWatchlist(){const q=$('watchSearch').value.toLocaleLowerCase('tr-TR'),items=watchlist.filter(x=>!q||(x.title+' '+x.marketplace).toLocaleLowerCase('tr-TR').includes(q));$('watchBadge').textContent=watchlist.length?'('+watchlist.length+')':'';$('watchCount').textContent=items.length+' izlenen ürün';$('watchRows').innerHTML=items.length?items.map(x=>'<tr><td><span class="tag '+(x.targetMet?'good':'')+'">'+(x.targetMet?'Hedefe ulaştı':'İzleniyor')+'</span></td><td>'+esc(x.marketplace)+'</td><td>'+esc(x.title)+'</td><td>'+money(x.currentPrice)+'</td><td>'+money(x.targetPrice)+'</td><td>'+money(x.lowestPrice)+'</td><td><div class="row-actions"><button data-history="'+esc(x.marketplace)+'|'+esc(x.externalId)+'">Geçmiş</button><button data-retarget="'+esc(x.marketplace)+'|'+esc(x.externalId)+'|'+(x.currentPrice||0)+'">Hedef</button><button class="danger" data-unwatch="'+esc(x.marketplace)+'|'+esc(x.externalId)+'">Sil</button></div></td></tr>').join(''):'<tr><td colspan="7" class="empty">İzleme listesi boş. Son ürünlerden ☆ düğmesiyle ürün ekleyebilirsin.</td></tr>'}
+  async function refreshWatchlist(){watchlist=(await api('/watchlist')).items||[];renderWatchlist()}
+  function dealFilter(){const q=$('dealSearch').value.toLocaleLowerCase('tr-TR'),site=$('dealSite').value,min=Number($('dealMin').value);const items=deals.filter(x=>(!site||x.marketplace===site)&&x.dropPercent>=min&&(!q||(x.title+' '+x.marketplace).toLocaleLowerCase('tr-TR').includes(q)));const sort=$('dealSort').value;return items.sort((a,b)=>sort==='discount'?b.dropPercent-a.dropPercent:sort==='confidence'?b.confidenceScore-a.confidenceScore:sort==='price'?a.currentPrice-b.currentPrice:new Date(b.foundAt)-new Date(a.foundAt))}
+  function dealTag(x){if(x.evidence==='lowest')return' <span class="tag good">90 günün dibi</span>';if(x.provisional)return' <span class="tag warn">Erken sinyal</span>';return' <span class="tag good">Doğrulanmış</span>'}
+  function renderDeals(){const items=dealFilter();$('dealBadge').textContent=deals.length?'('+deals.length+')':'';$('dealCount').textContent=items.length+' gösterilen / '+deals.length+' kayıt';$('dealRows').innerHTML=items.length?items.map(x=>'<tr><td>'+dateText(x.foundAt)+'</td><td>'+esc(x.marketplace)+'</td><td>'+esc(x.title)+dealTag(x)+(x.isLowestRecorded&&x.evidence!=='lowest'?' <span class="tag good">Kayıtlı en düşük</span>':'')+'</td><td>'+money(x.referencePrice)+'</td><td>'+money(x.currentPrice)+'</td><td><span class="tag good">%'+Number(x.dropPercent).toFixed(1)+'</span></td><td class="confidence">'+(x.provisional?'<span class="muted">—</span>':x.confidenceScore+'/100')+'</td><td><div class="row-actions"><button data-history="'+esc(x.marketplace)+'|'+esc(x.externalId)+'">Geçmiş</button><button data-open="'+esc(x.url)+'">Aç</button></div></td></tr>').join(''):'<tr><td colspan="8" class="empty">Filtreye uyan indirim yok.</td></tr>'}
+  async function refreshDeals(){deals=(await api('/deals')).items||[];renderDeals()}
+  // Karsilastirma: ayni urunun farkli magazalardaki fiyatlari.
+  // supheli=true ise o magazanin fiyati grubun medyanindan 3 kattan fazla
+  // sapiyor demektir (yanlis fiyat okuma); uyari olarak isaretlenir.
+  function compareFilter(){const q=$('compareSearch').value.toLocaleLowerCase('tr-TR'),site=$('compareSite').value,min=Number($('compareMin').value||0);return matches.filter(x=>x.savingsPercent>=min&&(!site||x.offers.some(o=>o.marketplace===site))&&(!q||x.title.toLocaleLowerCase('tr-TR').includes(q)))}
+  function renderCompare(){const items=compareFilter();$('compareBadge').textContent=matches.length?'('+matches.length+')':'';$('compareCount').textContent=items.length+' gösterilen / '+matches.length+' eşleşme';$('compareRows').innerHTML=items.length?items.map(function(x){
+    const offers=x.offers.slice().sort((a,b)=>a.price-b.price);
+    const priceCells=offers.map(function(o){
+      const isBest=o.marketplace===x.cheapestMarketplace&&o.externalId===x.cheapestExternalId;
+      return '<span class="tag '+(isBest?'good':'')+'" title="'+esc(o.title)+'">'+esc(o.marketplace)+': '+money(o.price)+(o.suspect?' ⚠':'')+'</span>';
+    }).join(' ');
+    const best=offers[0];
+    return '<tr><td class="product">'+esc(x.title)+'</td><td><b>'+esc(x.cheapestMarketplace)+'</b><br>'+money(x.cheapestPrice)+'</td><td>'+priceCells+'</td><td><span class="tag good">%'+Number(x.savingsPercent).toFixed(1)+'</span><br>'+money(x.savingsAmount)+'</td><td><div class="row-actions"><button data-open="'+esc(best.url)+'">Aç</button></div></td></tr>';
+  }).join(''):'<tr><td colspan="5" class="empty">Eşleşme yok. İlk tarama turundan sonra oluşur.</td></tr>'}
+  async function refreshCompare(){const response=await api('/compare?min=0&limit=300');matches=response.items||[];renderCompare()}
+  function chart(points){if(!points.length)return'<div class="empty">Grafik verisi yok.</div>';const width=700,height=205,pad=24,values=points.map(x=>x.price),min=Math.min(...values),max=Math.max(...values),range=Math.max(1,max-min),coords=points.map((p,i)=>{const x=pad+(i/Math.max(1,points.length-1))*(width-pad*2),y=height-pad-((p.price-min)/range)*(height-pad*2);return[x,y]});const line=coords.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ');return'<svg viewBox="0 0 '+width+' '+height+'" role="img"><line x1="'+pad+'" y1="'+(height-pad)+'" x2="'+(width-pad)+'" y2="'+(height-pad)+'" stroke="var(--strong)"/><line x1="'+pad+'" y1="'+pad+'" x2="'+pad+'" y2="'+(height-pad)+'" stroke="var(--strong)"/><path d="'+line+'" fill="none" stroke="var(--primary)" stroke-width="3" stroke-linejoin="round"/>'+coords.map((p,i)=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+(i===coords.length-1?5:3)+'" fill="'+(i===coords.length-1?'var(--good)':'var(--primary)')+'"><title>'+money(points[i].price)+' • '+dateText(points[i].observedAt)+'</title></circle>').join('')+'<text x="'+(pad+4)+'" y="'+(pad+2)+'" fill="var(--muted)" font-size="12">'+money(max)+'</text><text x="'+(pad+4)+'" y="'+(height-pad-5)+'" fill="var(--muted)" font-size="12">'+money(min)+'</text></svg>'}
+  async function showHistory(marketplace,externalId){currentHistory=await api('/product/history?marketplace='+encodeURIComponent(marketplace)+'&externalId='+encodeURIComponent(externalId));$('historyTitle').textContent=currentHistory.title;$('historyMeta').textContent=currentHistory.marketplace+' • '+currentHistory.observationCount+' ölçüm • son 45 gün';$('historyChart').innerHTML=chart(currentHistory.points);$('historyStats').innerHTML=[['Güncel',money(currentHistory.currentPrice)],['En düşük',money(currentHistory.lowestPrice)],['Medyan',money(currentHistory.medianPrice)],['En yüksek',money(currentHistory.highestPrice)]].map(x=>'<div class="chart-stat"><small>'+x[0]+'</small><strong>'+x[1]+'</strong></div>').join('');$('watchFromHistory').textContent=watchlist.some(x=>x.marketplace===marketplace&&x.externalId===externalId)?'Hedef fiyatı değiştir':'İzleme listesine ekle';$('historyModal').classList.add('open')}
+  async function setWatch(marketplace,externalId,currentPrice){const suggested=Math.max(1,Math.round(Number(currentPrice||0)*.9));const input=prompt('Hedef fiyatı TL olarak gir:',String(suggested));if(input===null)return;const target=Number(String(input).replace(',','.'));if(!(target>0))throw new Error('Geçerli bir hedef fiyat gir.');await api('/watchlist','POST',{marketplace,externalId,targetPrice:target});toast('Ürün izleme listesine eklendi.');await Promise.all([refreshWatchlist(),refreshProducts(),refreshDashboard()])}
+  document.addEventListener('click',event=>{const button=event.target.closest('[data-history],[data-open],[data-watch],[data-unwatch],[data-retarget]');if(!button)return;if(button.dataset.history){const [m,id]=button.dataset.history.split('|');showHistory(m,id).catch(showError)}else if(button.dataset.open)window.open(button.dataset.open,'_blank');else if(button.dataset.watch){const [m,id]=button.dataset.watch.split('|'),p=products.find(x=>x.marketplace===m&&x.externalId===id);setWatch(m,id,p?.currentPrice).catch(showError)}else if(button.dataset.unwatch){const [m,id]=button.dataset.unwatch.split('|');api('/watchlist','DELETE',{marketplace:m,externalId:id}).then(()=>Promise.all([refreshWatchlist(),refreshProducts(),refreshDashboard()])).catch(showError)}else if(button.dataset.retarget){const [m,id,price]=button.dataset.retarget.split('|');setWatch(m,id,Number(price)).catch(showError)}})
+  document.querySelectorAll('.tab').forEach(button=>button.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));button.classList.add('active');$(button.dataset.tab+'Panel').classList.add('active');({dashboard:refreshDashboard,products:refreshProducts,watchlist:refreshWatchlist,deals:refreshDeals,compare:refreshCompare}[button.dataset.tab]||(()=>Promise.resolve()))().catch(showError)})
+  $('save').onclick=()=>save().catch(showError);$('scanNow').onclick=()=>save(false).then(()=>api('/scan','POST',{})).then(()=>toast('Tam tarama sıraya alındı.')).catch(showError);$('pause').onclick=()=>api('/pause','POST',{}).then(refreshStatus).catch(showError);$('refreshDashboard').onclick=()=>refreshDashboard().catch(showError);$('refreshProducts').onclick=()=>refreshProducts().catch(showError);$('refreshWatchlist').onclick=()=>refreshWatchlist().catch(showError);
+  $('productSearch').oninput=renderProducts;$('productSite').onchange=renderProducts;$('productCategory').onchange=applyCategory;$('watchSearch').oninput=renderWatchlist;['dealSearch','dealSite','dealMin','dealSort'].forEach(id=>$(id).addEventListener(id==='dealSearch'?'input':'change',renderDeals));
+
+  ['compareSearch','compareSite','compareMin'].forEach(id=>$(id).addEventListener(id==='compareSearch'?'input':'change',renderCompare));
+
+  $('compareRefresh').onclick=()=>{const button=$('compareRefresh');button.disabled=true;api('/compare/refresh','POST',{}).then(()=>refreshCompare()).then(()=>toast('Eşleştirme yenilendi.')).catch(showError).finally(()=>{button.disabled=false})};
+  $('toggleLog').onclick=()=>{const expanded=$('activity').classList.toggle('expanded');$('toggleLog').textContent=expanded?'Günlüğü küçült':'Günlüğü genişlet'};$('copyLog').onclick=()=>navigator.clipboard.writeText([...latestActivity].reverse().join('\\n')).then(()=>toast('Günlük panoya kopyalandı.')).catch(showError);$('themeToggle').onclick=()=>{const next=currentTheme==='dark'?'light':'dark';localStorage.setItem('dealradar-theme',next);applyTheme(next)};
+  $('closeHistory').onclick=()=>$('historyModal').classList.remove('open');$('historyModal').onclick=e=>{if(e.target===$('historyModal'))$('historyModal').classList.remove('open')};$('openFromHistory').onclick=()=>currentHistory&&window.open(currentHistory.url,'_blank');$('watchFromHistory').onclick=()=>currentHistory&&setWatch(currentHistory.marketplace,currentHistory.externalId,currentHistory.currentPrice).catch(showError);
+  for(const id of ['categoriesPerMarketplace','pagesPerVisit'])$(id).addEventListener('input',()=>{$('coverage').textContent='Her tam tur: 4 mağaza × '+$('categoriesPerMarketplace').value+' kategori × '+$('pagesPerVisit').value+' sayfa'});
+  /* ---- Arayüz cilası (v0.14): yükleme çubuğu, tablo sıralama, kısayollar ---- */
+  let busyCount=0;
+  function busyStart(){busyCount++;document.body.classList.add('busy')}
+  function busyDone(){busyCount=Math.max(0,busyCount-1);if(!busyCount)document.body.classList.remove('busy')}
+  // api() bir fonksiyon bildirimi; her isteği tepedeki ince yükleme çubuğuna
+  // bağlamak için sarmalıyoruz. Çubuk yalnızca 400 ms'den uzun süren isteklerde
+  // görünür — 2 saniyelik heartbeat her seferinde yanıp sönmesin.
+  const apiCore=api;
+  api=async function(path,method='GET',body=null){
+    let started=false;
+    const timer=setTimeout(()=>{started=true;busyStart()},400);
+    try{return await apiCore(path,method,body)}
+    finally{clearTimeout(timer);if(started)busyDone()}
+  };
+
+  // --- Tablo sıralama ---
+  // Türkçe biçim: binlik ayırıcı nokta, ondalık virgül ("1.234,56 TL").
+  function parseCellNumber(text){
+    const cleaned=String(text).replace(/[^\d.,\-]/g,'');
+    if(!cleaned)return null;
+    const normalized=cleaned.includes(',')?cleaned.replace(/\./g,'').replace(',','.'):cleaned;
+    const value=Number(normalized);
+    return Number.isFinite(value)?value:null;
+  }
+  // toLocaleString('tr-TR') çıktısı: "7.11.2026 03:14:22". Date.parse bunu
+  // her motorda çözmediği için elle ayrıştırılıyor.
+  function parseCellDate(text){
+    const match=String(text).match(/(\d{1,2})[.\/](\d{1,2})[.\/](\d{4})(?:[ ,T]+(\d{1,2}):(\d{2})(?::(\d{2}))?)?/);
+    if(!match)return null;
+    const value=new Date(+match[3],+match[2]-1,+match[1],+(match[4]||0),+(match[5]||0),+(match[6]||0)).getTime();
+    return Number.isFinite(value)?value:null;
+  }
+  function headerKind(text){
+    const title=String(text).trim().toLocaleLowerCase('tr');
+    if(/^(tarih|ölçüm|zaman)/.test(title))return 'date';
+    if(/(fiyat|güncel|hedef|düşük|önceki|yeni|fark|indirim|güven|%|tl)/.test(title))return 'number';
+    return 'text';
+  }
+  function cellValue(cell,kind){
+    const text=(cell?.textContent||'').trim();
+    if(kind==='date')return parseCellDate(text);
+    const number=parseCellNumber(text);
+    if(kind==='number')return number;
+    return number!==null?number:text.toLocaleLowerCase('tr');
+  }
+  const sortStates=new Map(), tableObservers=new Map();
+  function sortRows(table,index,direction,kind){
+    const body=table.tBodies[0];
+    if(!body)return;
+    const rows=[...body.rows].filter(row=>!row.dataset.placeholder);
+    if(!rows.length)return;
+    const factor=direction==='asc'?1:-1;
+    rows.sort((left,right)=>{
+      const a=cellValue(left.cells[index],kind),b=cellValue(right.cells[index],kind);
+      // Boş/eksik hücre ("—") her iki yönde de sona düşer.
+      if(a===null&&b===null)return 0;
+      if(a===null)return 1;
+      if(b===null)return -1;
+      if(typeof a==='number'&&typeof b==='number')return (a-b)*factor;
+      return String(a).localeCompare(String(b),'tr')*factor;
+    });
+    for(const row of rows)body.appendChild(row);
+  }
+  // Sıralama seçimi veri yenilendikçe korunur: tablo gövdesi yeniden
+  // doldurulduğunda (her 15 sn) sıra kendiliğinden geri uygulanır.
+  function applyStoredSort(table){
+    const state=sortStates.get(table);
+    if(!state)return;
+    const body=table.tBodies[0];
+    if(!body)return;
+    const observer=tableObservers.get(table);
+    // Kendi DOM değişikliğimiz gözlemciyi tekrar tetiklemesin.
+    observer?.disconnect();
+    try{sortRows(table,state.index,state.direction,state.kind)}finally{observer?.observe(body,{childList:true})}
+  }
+  function sortTable(table,header){
+    const headers=[...table.querySelectorAll('thead th')];
+    const index=headers.indexOf(header);
+    if(index<0)return;
+    const direction=header.getAttribute('data-dir')==='asc'?'desc':'asc';
+    for(const th of headers)th.removeAttribute('data-dir');
+    header.setAttribute('data-dir',direction);
+    sortStates.set(table,{index,direction,kind:headerKind(header.textContent)});
+    applyStoredSort(table);
+  }
+  function initSortableTables(){
+    for(const table of document.querySelectorAll('.table-wrap table')){
+      const body=table.tBodies[0];
+      if(body&&!tableObservers.has(table))
+        tableObservers.set(table,new MutationObserver(()=>applyStoredSort(table)));
+      if(body)
+        tableObservers.get(table).observe(body,{childList:true});
+      const headers=[...table.querySelectorAll('thead th')];
+      headers.forEach((header,index)=>{
+        // Son sütun (işlem düğmeleri) başlıksızdır; sıralanmaz.
+        if(!(header.textContent||'').trim()||header.dataset.sortable!==undefined)return;
+        header.dataset.sortable='';
+        header.title='Sıralamak için tıkla';
+        header.addEventListener('click',()=>sortTable(table,header));
+      });
+    }
+  }
+  function clearAllSorts(){
+    for(const table of sortStates.keys()){
+      sortStates.delete(table);
+      for(const header of table.querySelectorAll('thead th'))header.removeAttribute('data-dir');
+    }
+    initSortableTables();
+  }
+
+  // --- Klavye kısayolları ---
+  const TAB_ORDER=['dashboard','scan','products','watchlist','deals','compare'];
+  function activateTab(name){
+    const button=document.querySelector('.tab[data-tab="'+name+'"]');
+    if(button)button.click();
+  }
+  function shortcutModal(open){
+    const modal=$('shortcutModal');
+    modal.classList.toggle('open',open);
+    modal.setAttribute('aria-hidden',open?'false':'true');
+  }
+  document.addEventListener('keydown',event=>{
+    const target=event.target;
+    // Yazı alanındayken kısayollar çalışmasın (Esc hariç).
+    const typing=target&&/^(input|select|textarea)$/i.test(target.tagName);
+    if(event.key==='Escape'){
+      shortcutModal(false);
+      if(typing)target.blur();
+      return;
+    }
+    if(typing||event.ctrlKey||event.altKey||event.metaKey)return;
+    if(event.key==='?'||(event.key==='/'&&event.shiftKey)){event.preventDefault();shortcutModal(true);return}
+    if(event.key==='/'){event.preventDefault();const field=document.querySelector('.panel.active input:not([type=hidden]),.panel.active select');field?.focus();return}
+    if(event.key.toLowerCase()==='r'){event.preventDefault();document.querySelector('.tab.active')?.click();return}
+    if(event.key.toLowerCase()==='s'){event.preventDefault();clearAllSorts();toast('Sıralama temizlendi.');return}
+    const index=Number(event.key);
+    if(Number.isInteger(index)&&index>=1&&index<=TAB_ORDER.length){event.preventDefault();activateTab(TAB_ORDER[index-1])}
+  });
+  $('closeShortcuts').onclick=()=>shortcutModal(false);
+  $('shortcutModal').addEventListener('click',event=>{if(event.target===$('shortcutModal'))shortcutModal(false)});
+  initSortableTables();
+
+  async function initialize(){const c=await api('/config');$('threshold').value=c.dropThresholdPercent;$('minimum').value=c.minimumPriceTry;$('intervalMin').value=c.intervalMinMinutes;$('intervalMax').value=c.intervalMaxMinutes;$('pagesPerVisit').value=c.pagesPerVisit;$('categoriesPerMarketplace').value=c.categoriesPerMarketplace;$('scanConcurrency').value=c.scanConcurrency??2;$('hotSweepBudget').value=c.hotSweepBudget;$('maturityMinObservations').value=c.maturityMinObservations;$('maturityMinSpanHours').value=c.maturityMinSpanHours;$('requireMatureEvidence').checked=c.requireMatureEvidence!==false;$('notifyMarketplaceDeals').checked=c.notifyMarketplaceDeals!==false;$('notifyProvisional').checked=c.notifyProvisional===true;$('notifyPhoto').checked=c.notifyPhoto===true;$('notifyCooldown').value=c.notifyCooldownHours??24;$('notifyRepeatDrop').value=c.notifyRepeatDropPercent??3;$('capDeclaredReference').checked=c.capDeclaredReference!==false;$('declaredTolerance').value=c.declaredReferenceTolerancePercent??10;$('healthAlertsEnabled').checked=c.healthAlertsEnabled!==false;$('healthEmptyStreak').value=c.healthEmptyStreak??2;$('healthAlertHours').value=c.healthAlertHours??26;$('compareMarketplaces').checked=c.compareMarketplaces!==false;$('compareWatchAlerts').checked=c.compareWatchAlerts!==false;$('compareMinSavings').value=c.compareMinSavingsPercent??8;$('compareAlertGap').value=c.compareAlertMinGapPercent??15;await Promise.all([refreshStatus(),refreshDashboard(),refreshDeals(),refreshProducts(),refreshWatchlist()])}
+  setInterval(()=>api('/heartbeat','POST',{}).catch(()=>{}),2000);setInterval(()=>refreshStatus().catch(()=>{}),2500);setInterval(()=>refreshDashboard().catch(()=>{}),15000);setInterval(()=>refreshDeals().catch(()=>{}),12000);setInterval(()=>refreshWatchlist().catch(()=>{}),12000);
+  window.addEventListener('pagehide',()=>{try{fetch('/shutdown',{method:'POST',keepalive:true,headers:{'content-type':'application/json','x-dealradar-token':DR_TOKEN},body:'{}'})}catch{}});// Açılış perdesini kaldır (veri gelince). Uzun sürerse metin bilgi verir.
+  const SPL=$('bootSplash'),SPLT=$('bootSplashText');let SPLT_TIMER=setTimeout(()=>{if(SPLT)SPLT.textContent='Veri tabanı hazırlanıyor…'},5000);function hideSplash(){clearTimeout(SPLT_TIMER);if(!SPL)return;SPL.classList.add('gone');setTimeout(()=>{try{SPL.remove()}catch{}},320)}
+  initialize().then(hideSplash).catch(error=>{if(SPLT)SPLT.textContent='Arayüz yüklenemedi';showError(error);setTimeout(hideSplash,2000)});api('/heartbeat','POST',{}).catch(()=>{});
+</script>
+</body></html>
