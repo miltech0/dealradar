@@ -8,7 +8,7 @@ Tamamen yerel çalışır: verileriniz hiçbir sunucuya gitmez, hesap
 oluşturmanız gerekmez, abonelik yoktur. Tek ağ bağlantısı pazaryerlerinin
 kendi genel sayfalarınadır.
 
-- **238 regresyon testi** ile doğrulanmış, tek dosya Windows uygulaması
+- **238 regresyon testi** ile doğrulanmış, tek dosya Windows uygulamasına derlenebilir
 - **Gerçek fiyat geçmişi** tutar — "yükseltip indirim gibi göster" oyununu yakalar
 - **Telegram bildirimi** ile istediğiniz ürün fiyata düşünce anında haber
 - **Tarayıcı otomasyonu yerel makinede** çalışır, bulut tarayıcı kullanmaz
@@ -830,6 +830,27 @@ v0.11.0 — güvenlik kapatması, iki katmanlı tarama, olgunluk kapısı, MAD o
 testi, 90 günün dibi sinyali, mağaza kayması, izleme listesi bildirimi ve
 kendini onaran seçiciler.
 
+
+## Tarama durumu (v0.14.9)
+
+Bu sürüm **bot korumasını aşmaz**. Bunun doğrudan sonucu:
+
+| Pazaryeri | Durum |
+|---|---|
+| Amazon TR | Çalışıyor — sayfa yükleniyor, ürün ve fiyat okunuyor |
+| Trendyol | Sık engelleniyor — headless tarayıcı tespit edilip bağlantı kesiliyor |
+| Hepsiburada | HTTP 403 dönüyor; 12 saatlik engel korumasına giriyor |
+| n11 | HTTP 403 dönüyor; 12 saatlik engel korumasına giriyor |
+
+403/429 alındığında o kaynak devre dışı bırakılır ve belirli bir süre
+tekrar denenmez. Bu davranış **bilinçli bir tercihtir**: platformun kararına
+saygı duyulur, koruma atlatılmaz.
+
+Engellenen kaynakları açmak için tarayıcı kimliğini gizlemek veya bot
+kontrolünü atlatmak **bu projenin kapsamı dışındadır.** İsteyen kendi
+çatalında (fork) kendi sorumluluğunda değiştirebilir.
+
+---
 
 ## Yasal uyarı ve kullanım sorumluluğu
 
